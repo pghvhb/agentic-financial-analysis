@@ -3,10 +3,10 @@
 **Objective:** Build an LLM-powered autonomous agent for financial document analysis as a professional AI engineering portfolio project.
 
 ## Phase 1 — LLM Fundamentals
-- [ ] Set up the Python development environment.
-- [ ] Connect Python to an LLM API.
-- [ ] Understand tokens, temperature and context windows.
-- [ ] Generate structured JSON outputs.
+- [x] Set up the Python development environment.
+- [x] Connect Python to an LLM API.
+- [x] Understand tokens, temperature and context windows.
+- [x] Generate structured JSON outputs.
 - [ ] Implement basic tool calling.
 
 ## Phase 2 — Document Processing & RAG
