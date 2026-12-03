@@ -34,3 +34,37 @@
 - Financial amounts currently use floating-point representation.
 - The individual effects of schema and prompt changes
   have not been isolated.
+
+
+## December 1–3, 2026
+
+### Tool Calling
+- Implemented a deterministic financial calculation tool.
+- Defined function schemas using JSON Schema.
+- Implemented automatic LLM tool selection.
+- Validated tool arguments using strict Pydantic models.
+- Restricted execution to explicitly authorized functions.
+- Implemented tool execution and error propagation.
+- Completed the two-stage tool-calling workflow.
+
+### Behavioural Evaluation
+- Verified correct net profit margin calculations.
+- Verified that conceptual questions do not require tools.
+- Verified appropriate handling of missing financial inputs.
+- Tested division-by-zero error handling.
+- Verified correct interpretation of negative net income.
+
+### Findings and Limitations
+- Correct tool execution does not guarantee accurate
+  final response generation.
+- Improved system instructions reduced misleading
+  mathematical interpretations in the observed test.
+- Prompt engineering alone cannot guarantee reliability.
+- Architectural safeguards are needed for critical errors.
+- Current implementation supports a fixed two-stage
+  workflow rather than iterative autonomous execution.
+- Behavioural tests are currently manual and limited.
+
+### Phase 1 Status
+Completed LLM fundamentals, structured information
+extraction, strict validation, and basic tool calling.

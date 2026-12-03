@@ -7,7 +7,7 @@
 - [x] Connect Python to an LLM API.
 - [x] Understand tokens, temperature and context windows.
 - [x] Generate structured JSON outputs.
-- [ ] Implement basic tool calling.
+- [x] Implement basic tool calling.
 
 ## Phase 2 — Document Processing & RAG
 - [ ] Extract text from financial PDFs.
