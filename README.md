@@ -1,33 +1,106 @@
 # Agentic AI for Financial Document Analysis
 
-A portfolio project building an LLM agent that answers questions about the RBC annual report, cites source pages, and uses a calculator for financial metrics.
+A portfolio project developing an autonomous AI agent for financial document analysis using large language models, retrieval-augmented generation (RAG), and deterministic financial calculation tools.
 
-## Current progress
+The system uses the RBC 2025 Annual Report as its primary data source.
 
-- LLM integration, structured financial extraction, and validated calculator tool calling are implemented.
-- The RBC 2025 annual report was extracted and cleaned. The saved chunking run produced 1,795 chunks with source page references. All fit the embedding model's 256-token limit.
-- Embeddings and cosine similarity were explored on sample sentences. Full-report embeddings remain pending.
+## Project Progress
 
-## Remaining roadmap
+### Phase 1 — LLM Fundamentals ✅
 
-1. **Full-report embeddings.** Generate and save one vector per chunk with its ID and source page.
-2. **Retrieval.** Return the most relevant chunks for a question using cosine similarity.
-3. **Grounded RAG.** Answer from the retrieved text, cite report pages, and say when the evidence is insufficient.
-4. **Agent workflow.** Connect retrieval and the existing validated calculator in a small LangGraph workflow.
-5. **Minimal evaluation.** Check a small set of questions for correct answers, citations, calculations, and handling of missing evidence.
-6. **Publish.** Add a short demo, setup instructions, and evaluation results to the GitHub repository.
+- LLM API integration using Groq and GPT-OSS-20B.
+- Structured financial information extraction.
+- JSON Schema and Pydantic validation.
+- Financial calculation tools.
+- Automated tool selection and execution.
+- Error handling and behavioural testing.
 
-## Reproduce the document processing
+### Phase 2 — Retrieval-Augmented Generation ✅
 
-Create the environment with `conda env create -f environment.yml` and activate it with `conda activate agentic_ai`. Place the RBC 2025 annual report PDF at `data/rbc_2025_annual_report.pdf`. From the repository root, run:
+- PDF extraction and document preprocessing.
+- Fixed-character, boundary-aware, and token-aware chunking.
+- Local embedding generation using all-MiniLM-L6-v2.
+- Persistent storage of 1,795 document embeddings.
+- Cosine similarity and semantic retrieval.
+- Automatic LLM-based query rewriting.
+- BM25 keyword retrieval.
+- Hybrid retrieval using Reciprocal Rank Fusion (RRF).
+- Context-grounded answer generation with PDF page citations.
+- Handling of insufficient source information.
+- Manual retrieval and answer evaluation.
 
-```sh
+### Initial Evaluation Results
+
+- Baseline RAG answer accuracy: 3/5 (60%).
+- Improved RAG answer accuracy: 5/5 (100%).
+- Successfully corrected errors involving consolidated versus segment-level financial figures.
+- Successfully handled questions about unavailable financial information.
+
+These results represent a small manual test set reused during development and do not establish accuracy on unseen questions.
+
+### Phase 3 — Autonomous AI Agents
+
+- [ ] Implement LangGraph workflow.
+- [ ] Integrate document retrieval and financial calculation tools.
+- [ ] Implement autonomous tool selection.
+- [ ] Implement response validation and error handling.
+- [ ] Generate structured financial reports.
+
+### Phase 4 — Evaluation and Portfolio
+
+- [ ] Evaluate agent accuracy and reliability.
+- [ ] Implement automated tests.
+- [ ] Document architecture and limitations.
+- [ ] Prepare a demonstration.
+- [ ] Finalize and publish the portfolio project.
+
+## Technology Stack
+
+- Python 3.11
+- Groq API
+- GPT-OSS-20B
+- Pydantic
+- PyPDF
+- PyTorch
+- Hugging Face Transformers
+- Sentence Transformers
+- NumPy
+- BM25
+- Reciprocal Rank Fusion
+
+## Setup
+
+Create and activate the Conda environment:
+
+```bash
+conda env create -f environment.yml
+conda activate agentic_ai
+```
+
+Copy `.env.example` to `.env` and configure your API credentials.
+
+Place the RBC 2025 Annual Report at:
+
+`data/rbc_2025_annual_report.pdf`
+
+## Run the RAG Pipeline
+
+```bash
 python src/document_ingestion.py
 python src/text_preprocessing.py
 python src/boundary_chunking.py
 python src/token_chunking.py
+python src/document_embeddings.py
+python src/rag.py
 ```
 
-The first token-chunking run uses the all-MiniLM-L6-v2 model and may need to download it. The report PDF and generated data are kept locally. For the LLM examples, copy `.env.example` to `.env` and fill in your own credentials.
+The report and generated data are stored locally.
 
-See [DEVLOG.md](DEVLOG.md) for development notes.
+## Current Limitations
+
+- Financial table extraction may lose structural information.
+- Chunk boundaries may separate financial figures from their original headings.
+- Retrieval and citation accuracy require broader evaluation.
+- The current RAG pipeline is not yet an autonomous agent.
+
+See DEVLOG.md for detailed development notes.
