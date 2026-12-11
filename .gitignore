@@ -38,3 +38,6 @@ dist/
 
 
 response.md
+
+# Local source documents and generated RAG artifacts
+/data/

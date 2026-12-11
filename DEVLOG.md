@@ -68,3 +68,10 @@
 ### Phase 1 Status
 Completed LLM fundamentals, structured information
 extraction, strict validation, and basic tool calling.
+
+## December 11, 2026
+
+- The saved extraction and cleaning outputs each contain 246 report pages. Boundary-based chunking produced 1,595 chunks, and token-aware chunking produced 1,795.
+- Recounted tokens offline using the cached all-MiniLM-L6-v2 tokenizer, including special tokens. Every saved chunk has a unique ID and a source page number, and lengths range from 15 to 256 tokens.
+- The embedding experiment uses three sample sentences to explore cosine similarity. No full-report embedding artifact was found in the checkout.
+- Chunk boundaries can split financial table rows. Check citations and numerical values against the source during retrieval and answer evaluation.
