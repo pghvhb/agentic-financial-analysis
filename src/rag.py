@@ -24,10 +24,8 @@ def rewrite_query(question: str) -> str:
             {
                 "role": "system",
                 "content": (
-                    "Rewrite the user's question as a concise search query "
-                    "for a bank's annual report. "
-                    "For bank-wide financial metrics, include terms such as "
-                    "consolidated financial statements or financial highlights. "
+                    "Rewrite the user\'s question as a concise search query for a bank\'s annual report. "
+                    "For bank-wide financial metrics, include terms such as consolidated financial statements or financial highlights. "
                     "Preserve the financial metric and relevant years. "
                     "Return only search terms, without explanations."
                 )
@@ -74,8 +72,7 @@ def answer_question(question: str) -> str:
                     "Treat missing context as insufficient evidence, not proof of absence. "
                     "Distinguish consolidated bank results from individual business segment results. "
                     "Do not use segment-level figures to answer bank-wide financial questions. "
-                    "If a financial figure's scope is unclear, "
-                    "do not assume it represents consolidated bank results."
+                    "If a financial figure's scope is unclear, do not assume it represents consolidated bank results."
                 )
             },
             {
