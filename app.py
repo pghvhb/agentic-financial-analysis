@@ -52,59 +52,44 @@ def show_error(error, message):
     st.error(message)
 
 
-st.title("Financial Intelligence Agent")
-st.caption(
-    "Autonomous Financial Analysis | Hybrid Retrieval | LangGraph"
-)
+def render_sidebar():
+    with st.sidebar:
+        st.header("System Overview")
 
-with st.sidebar:
-    st.header("System Overview")
+        st.markdown("""
+        **Knowledge Base**
 
-    st.markdown("""
-    **Knowledge Base**
+        RBC 2025 Annual Report
 
-    RBC 2025 Annual Report
+        **Core Technologies**
 
-    **Core Technologies**
+        - LangGraph
+        - GPT-OSS-20B
+        - Sentence Transformers
+        - BM25 & RRF
+        - Pydantic
+        - Pytest
+        """)
 
-    - LangGraph
-    - GPT-OSS-20B
-    - Sentence Transformers
-    - BM25 & RRF
-    - Pydantic
-    - Pytest
-    """)
+        st.divider()
 
-    st.divider()
+        st.markdown("""
+        **Document Index**
 
-    st.markdown("""
-    **Document Index**
+        - 246 PDF pages
+        - 1,795 document chunks
+        - 384-dimensional embeddings
+        """)
 
-    - 246 PDF pages
-    - 1,795 document chunks
-    - 384-dimensional embeddings
-    """)
+        st.divider()
 
-    st.divider()
-
-    st.caption(
-        "Independent AI engineering portfolio project. "
-        "Not affiliated with Royal Bank of Canada."
-    )
+        st.caption(
+            "Independent AI engineering portfolio project. "
+            "Not affiliated with Royal Bank of Canada."
+        )
 
 
-qa_tab, report_tab, test_tab = st.tabs([
-    "Financial Q&A",
-    "Structured Financial Report",
-    "Testing & Evaluation"
-])
-
-
-# ------------------------------------------------
-# Financial Q&A
-# ------------------------------------------------
-
-with qa_tab:
+def render_qa():
     st.subheader("Financial Analysis")
 
     question = st.text_area(
@@ -195,11 +180,7 @@ with qa_tab:
                     st.json(call["args"])
 
 
-# ------------------------------------------------
-# Structured Financial Report
-# ------------------------------------------------
-
-with report_tab:
+def render_report():
     st.subheader("Annual Financial Performance")
     st.caption("Consolidated financial results · Fiscal year 2025")
 
@@ -286,11 +267,7 @@ with report_tab:
         )
 
 
-# ------------------------------------------------
-# Testing & Evaluation
-# ------------------------------------------------
-
-with test_tab:
+def render_evaluation():
     st.subheader("System Reliability & Evaluation")
 
     st.caption(
@@ -394,6 +371,28 @@ with test_tab:
         - Evaluation coverage is limited to a small test set.
         """)
 
+
+st.title("Financial Intelligence Agent")
+st.caption(
+    "Autonomous Financial Analysis | Hybrid Retrieval | LangGraph"
+)
+
+render_sidebar()
+
+qa_tab, report_tab, test_tab = st.tabs([
+    "Financial Q&A",
+    "Structured Financial Report",
+    "Testing & Evaluation"
+])
+
+with qa_tab:
+    render_qa()
+
+with report_tab:
+    render_report()
+
+with test_tab:
+    render_evaluation()
 
 st.divider()
 
