@@ -246,6 +246,8 @@ missing information.
 - External API rate limits can interrupt otherwise
   functional workflows.
 
+These results were recorded before the final code cleanup and prompt refinements.
+
 Results represent a small, manually assessed test set
 rather than a comprehensive performance benchmark.
 Not all source citations were independently verified.
@@ -290,6 +292,8 @@ and save it as:
 ```text
 data/rbc_2025_annual_report.pdf
 ```
+
+Create the local data directory with `mkdir -p data` before saving the PDF.
 
 Run the document processing pipeline from the
 project root:
@@ -420,7 +424,7 @@ documented failure scenarios.
 
 ## Author
 
-**Pegah [Last Name]**
+**Pegah Vaheb**
 
 AI & Machine Learning Engineer
 
