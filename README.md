@@ -376,6 +376,7 @@ python -m pytest -v
 │   ├── agent_tools.py
 │   ├── autonomous_agent.py
 │   └── agent_report.py
+├── experiments/
 ├── tests/
 │   └── test_financial_tools.py
 ├── docs/
@@ -388,8 +389,7 @@ python -m pytest -v
 └── DEVLOG.md
 ```
 
-Earlier development experiments are retained in
-the repository for technical reference.
+Earlier development experiments are retained in `experiments/` for technical reference. The application and preprocessing pipeline remain in `src/`.
 
 ## Current Limitations
 
