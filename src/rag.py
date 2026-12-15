@@ -30,6 +30,12 @@ def rewrite_query(question: str) -> str:
                     "consolidated financial statements or financial highlights. "
                     "Preserve the financial metric and relevant years. "
                     "Return only search terms, without explanations."
+                    "Use explicitly reported financial metrics. "
+                    "Do not derive or calculate missing financial figures. "
+                    "For bank revenue, use reported total revenue, "
+                    "not gross interest and dividend income. "
+                    "If an explicitly reported figure is unavailable, "
+                    "state that it is unavailable. "
                 )
             },
             {

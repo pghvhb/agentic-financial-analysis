@@ -38,13 +38,20 @@ The system uses the RBC 2025 Annual Report as its primary data source.
 
 These results represent a small manual test set reused during development and do not establish accuracy on unseen questions.
 
-### Phase 3 — Autonomous AI Agents
+### Phase 3 — Autonomous AI Agents ✅
 
-- [ ] Implement LangGraph workflow.
-- [ ] Integrate document retrieval and financial calculation tools.
-- [ ] Implement autonomous tool selection.
-- [ ] Implement response validation and error handling.
-- [ ] Generate structured financial reports.
+- Stateful workflow orchestration using LangGraph.
+- Conditional routing and LLM-based decision-making.
+- Integration of RAG and deterministic financial calculation tools.
+- Autonomous tool selection and iterative multi-tool execution.
+- Conversation state management.
+- Strict tool argument validation using Pydantic.
+- Division-by-zero error handling.
+- Graph recursion limits.
+- Source citation preservation across tool calls.
+- Structured financial report generation.
+- Standardized currency and financial units.
+- Manual agent behaviour and reliability testing.
 
 ### Phase 4 — Evaluation and Portfolio
 
@@ -67,6 +74,9 @@ These results represent a small manual test set reused during development and do
 - NumPy
 - BM25
 - Reciprocal Rank Fusion
+- LangGraph
+- LangChain Core
+- LangChain OpenAI
 
 ## Setup
 
@@ -96,11 +106,25 @@ python src/rag.py
 
 The report and generated data are stored locally.
 
+## Run the Autonomous Agent
+
+Interactive financial question answering:
+
+    python src/autonomous_agent.py
+
+Structured financial report generation:
+
+    python src/agent_report.py
+
 ## Current Limitations
 
 - Financial table extraction may lose structural information.
 - Chunk boundaries may separate financial figures from their original headings.
 - Retrieval and citation accuracy require broader evaluation.
-- The current RAG pipeline is not yet an autonomous agent.
+- Autonomous tool selection remains probabilistic.
+- Errors in retrieved financial information can propagate through calculations.
+- Structured output validation does not guarantee factual accuracy.
+- Error handling covers tested scenarios rather than all possible failures.
+- Source citations require broader independent verification.
 
 See DEVLOG.md for detailed development notes.

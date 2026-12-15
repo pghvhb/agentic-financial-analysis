@@ -166,3 +166,73 @@ Final observed answer accuracy: 5/5 (100%).
 Completed a functional end-to-end RAG prototype with hybrid retrieval, financial question answering, and source citation generation.
 
 Next phase: autonomous AI agent development using LangGraph.
+
+## December 14–15, 2026 — Autonomous AI Agent Development
+
+### LangGraph Integration
+
+- Configured LangGraph within the existing Conda environment.
+- Implemented stateful graph execution using nodes, edges, and conditional edges.
+- Integrated the existing RAG pipeline into a graph node.
+- Implemented LLM-based routing between general financial questions and document-specific questions.
+
+### Financial Tool Integration
+
+- Refactored the existing financial calculator to support reusable imports.
+- Registered financial document search and profit margin calculation tools.
+- Reused strict Pydantic argument validation.
+- Integrated the Groq-hosted LLM through LangChain's OpenAI-compatible interface.
+
+### Autonomous Tool Execution
+
+- Implemented iterative tool execution using LangGraph.
+- Maintained conversation and tool execution history using MessagesState.
+- Enabled autonomous tool selection and sequential execution.
+- Configured recursion limits to constrain graph execution.
+- Successfully demonstrated document retrieval followed by financial calculation.
+
+### Financial Accuracy and Error Propagation
+
+- Identified an incorrect profit margin caused by the retrieval component using gross interest income instead of reported total revenue.
+- Confirmed that correct deterministic calculations can still produce incorrect financial answers when supplied with inaccurate inputs.
+- Refined financial extraction instructions to prioritize explicitly reported metrics.
+- Improved source citation preservation across tool calls.
+
+### Error Handling
+
+- Identified an unhandled division-by-zero exception during tool execution.
+- Implemented exception handling within the calculator tool.
+- Successfully returned calculation errors to the agent without terminating the application.
+- Verified that the agent communicated the calculation failure without inventing a result.
+
+### Structured Financial Reports
+
+- Integrated structured output generation with autonomous agent execution.
+- Implemented strict Pydantic schema validation.
+- Standardized currency and financial units using Literal constraints.
+- Preserved financial figures and source page references.
+- Successfully generated machine-readable JSON financial reports.
+
+### Manual Evaluation Results
+
+- Multi-tool financial analysis: successfully calculated RBC's 2025 net profit margin of 30.58%.
+- Calculator-only execution: successfully calculated a 15% profit margin.
+- Invalid calculation: correctly handled zero revenue without crashing following error-handling improvements.
+- Missing financial information: correctly declined to provide unavailable 2030 financial figures without inventing values.
+- Structured report generation: successfully produced schema-compliant financial data.
+
+### Findings and Limitations
+
+- Autonomous tool execution does not guarantee factual accuracy.
+- Retrieval errors can propagate through subsequent tool calls.
+- Deterministic calculation and schema validation improve reliability but do not independently verify source information.
+- Tool selection remains probabilistic.
+- Prompt-based improvements were evaluated on a limited set of repeated questions.
+- Not all source citations have been independently verified.
+- Broader automated evaluation and exception handling remain future improvements.
+
+### Phase 3 Status
+
+Completed a functional autonomous financial analysis agent using LangGraph, hybrid document retrieval, iterative tool execution, deterministic calculations, and structured financial report generation.
+
+Next phase: final evaluation, automated testing, documentation, and portfolio preparation.
