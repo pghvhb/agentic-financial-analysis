@@ -323,3 +323,13 @@ Identified caching, quota monitoring, retry policies, and fallback models as pot
 Developed a functional autonomous financial analysis prototype integrating hybrid RAG, LLM-based decision-making, LangGraph orchestration, deterministic calculation tools, structured financial reporting, automated testing, and an interactive user interface.
 
 The project demonstrates practical AI engineering capabilities while explicitly acknowledging limitations in retrieval accuracy, citation reliability, model consistency, and evaluation coverage.
+
+### Pre-publication code review
+
+- Separated development experiments from the application modules and removed obsolete commented-out code.
+- Split the dashboard into rendering functions and unified API error feedback.
+- Corrected prompt responsibilities and whitespace; added guidance for targeted retrieval and direct conceptual answers.
+- Added retrieval index shape checks and corrected RRF score terminology.
+- Fixed author attribution and ignored local Streamlit secrets.
+
+Historical evaluation results predate these changes. Regression testing and live LLM evaluation of the revised prompts remain pending.
