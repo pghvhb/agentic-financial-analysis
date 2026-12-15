@@ -1,6 +1,10 @@
+import sys
+from pathlib import Path
 from typing import TypedDict, Literal
 
 from langgraph.graph import StateGraph, START, END
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
 from rag import answer_question, client, MODEL_NAME
 
 

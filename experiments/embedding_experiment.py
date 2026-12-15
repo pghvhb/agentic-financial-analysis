@@ -2,9 +2,7 @@ import numpy as np
 
 from sentence_transformers import SentenceTransformer
 
-
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-
 
 if __name__ == "__main__":
 
@@ -46,30 +44,6 @@ if __name__ == "__main__":
     similarity_matrix = embeddings @ embeddings.T
 
     print(similarity_matrix)
-
-    # query = "How profitable was the company?"
-
-    # query_embedding = model.encode(
-    #     query,
-    #     convert_to_numpy=True,
-    #     normalize_embeddings=True
-    # )
-
-    # scores = embeddings @ query_embedding
-
-    # ranked_indices = np.argsort(scores)[::-1]
-
-    # print("\n--- Search Query ---")
-    # print(query)
-
-    # print("\n--- Ranked Results ---")
-
-    # for rank, index in enumerate(ranked_indices, start=1):
-
-    #     print(f"\nRank: {rank}")
-    #     print(f"Sentence: {sentences[index]}")
-    #     print(f"Similarity: {scores[index]:.6f}")
-
 
     queries = [
         "How profitable was the company?",

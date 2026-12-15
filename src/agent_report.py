@@ -1,5 +1,5 @@
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 from langchain_core.messages import HumanMessage
 from autonomous_agent import app, llm
@@ -57,7 +57,7 @@ if __name__ == "__main__":
     question = (
         "Generate a financial report for RBC in 2025, "
         "including total revenue, net income, "
-        "net profit margin and source page numbers."
+        "net profit margin, reported currency, financial units and source page numbers."
     )
 
     report = generate_report(question)

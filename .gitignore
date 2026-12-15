@@ -41,3 +41,6 @@ response.md
 
 # Local source documents and generated RAG artifacts
 /data/
+
+# Streamlit local secrets
+.streamlit/secrets.toml

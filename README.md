@@ -246,6 +246,8 @@ missing information.
 - External API rate limits can interrupt otherwise
   functional workflows.
 
+These results were recorded before the final code cleanup and prompt refinements.
+
 Results represent a small, manually assessed test set
 rather than a comprehensive performance benchmark.
 Not all source citations were independently verified.
@@ -290,6 +292,8 @@ and save it as:
 ```text
 data/rbc_2025_annual_report.pdf
 ```
+
+Create the local data directory with `mkdir -p data` before saving the PDF.
 
 Run the document processing pipeline from the
 project root:
@@ -372,6 +376,7 @@ python -m pytest -v
 │   ├── agent_tools.py
 │   ├── autonomous_agent.py
 │   └── agent_report.py
+├── experiments/
 ├── tests/
 │   └── test_financial_tools.py
 ├── docs/
@@ -384,8 +389,7 @@ python -m pytest -v
 └── DEVLOG.md
 ```
 
-Earlier development experiments are retained in
-the repository for technical reference.
+Earlier development experiments are retained in `experiments/` for technical reference. The application and preprocessing pipeline remain in `src/`.
 
 ## Current Limitations
 
@@ -420,7 +424,7 @@ documented failure scenarios.
 
 ## Author
 
-**Pegah [Last Name]**
+**Pegah Vaheb**
 
 AI & Machine Learning Engineer
 

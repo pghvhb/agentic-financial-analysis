@@ -3,9 +3,9 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from document_retrieval import retrieve
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-os.environ["TOKENIZERS_PARALLELISM"] = "false"
+from document_retrieval import retrieve
 
 load_dotenv()
 
@@ -24,18 +24,10 @@ def rewrite_query(question: str) -> str:
             {
                 "role": "system",
                 "content": (
-                    "Rewrite the user's question as a concise search query "
-                    "for a bank's annual report. "
-                    "For bank-wide financial metrics, include terms such as "
-                    "consolidated financial statements or financial highlights. "
+                    "Rewrite the user\'s question as a concise search query for a bank\'s annual report. "
+                    "For bank-wide financial metrics, include terms such as consolidated financial statements or financial highlights. "
                     "Preserve the financial metric and relevant years. "
                     "Return only search terms, without explanations."
-                    "Use explicitly reported financial metrics. "
-                    "Do not derive or calculate missing financial figures. "
-                    "For bank revenue, use reported total revenue, "
-                    "not gross interest and dividend income. "
-                    "If an explicitly reported figure is unavailable, "
-                    "state that it is unavailable. "
                 )
             },
             {
@@ -63,9 +55,6 @@ def answer_question(question: str) -> str:
         for result in results
     )
 
-    # print("\n--- Retrieved Context ---")
-    # print(context)
-
     response = client.chat.completions.create(
         model=MODEL_NAME,
         messages=[
@@ -76,11 +65,14 @@ def answer_question(question: str) -> str:
                     "Answer using only the provided context. "
                     "Cite the PDF page numbers supporting your answer. "
                     "If the context is insufficient, say so. "
-                    "Do not invent information."
+                    "Do not invent information. "
+                    "Use explicitly reported financial metrics. "
+                    "Do not derive or calculate missing financial figures. "
+                    "For bank revenue, use reported total revenue, not gross interest and dividend income. "
+                    "Treat missing context as insufficient evidence, not proof of absence. "
                     "Distinguish consolidated bank results from individual business segment results. "
                     "Do not use segment-level figures to answer bank-wide financial questions. "
-                    "If a financial figure's scope is unclear, "
-                    "do not assume it represents consolidated bank results."
+                    "If a financial figure's scope is unclear, do not assume it represents consolidated bank results."
                 )
             },
             {

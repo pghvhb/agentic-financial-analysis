@@ -1,9 +1,8 @@
-import sys
 import re
 import subprocess
-from pathlib import Path
-
+import sys
 import traceback
+from pathlib import Path
 
 import streamlit as st
 from langchain_core.messages import HumanMessage, ToolMessage
@@ -41,59 +40,56 @@ def render_answer(text):
     st.markdown(text)
 
 
-st.title("Financial Intelligence Agent")
-st.caption(
-    "Autonomous Financial Analysis | Hybrid Retrieval | LangGraph"
-)
-
-with st.sidebar:
-    st.header("System Overview")
-
-    st.markdown("""
-    **Knowledge Base**
-
-    RBC 2025 Annual Report
-
-    **Core Technologies**
-
-    - LangGraph
-    - GPT-OSS-20B
-    - Sentence Transformers
-    - BM25 & RRF
-    - Pydantic
-    - Pytest
-    """)
-
-    st.divider()
-
-    st.markdown("""
-    **Document Index**
-
-    - 246 PDF pages
-    - 1,795 document chunks
-    - 384-dimensional embeddings
-    """)
-
-    st.divider()
-
-    st.caption(
-        "Independent AI engineering portfolio project. "
-        "Not affiliated with Royal Bank of Canada."
-    )
+def show_error(error, message):
+    """Log failures locally and show a concise message in the dashboard."""
+    traceback.print_exc()
+    cause = error
+    while cause is not None:
+        if getattr(cause, "status_code", None) == 429:
+            st.warning("The LLM provider's API rate limit has been reached. Please try again after the quota resets.")
+            return
+        cause = cause.__cause__
+    st.error(message)
 
 
-qa_tab, report_tab, test_tab = st.tabs([
-    "Financial Q&A",
-    "Structured Financial Report",
-    "Testing & Evaluation"
-])
+def render_sidebar():
+    with st.sidebar:
+        st.header("System Overview")
+
+        st.markdown("""
+        **Knowledge Base**
+
+        RBC 2025 Annual Report
+
+        **Core Technologies**
+
+        - LangGraph
+        - GPT-OSS-20B
+        - Sentence Transformers
+        - BM25 & RRF
+        - Pydantic
+        - Pytest
+        """)
+
+        st.divider()
+
+        st.markdown("""
+        **Document Index**
+
+        - 246 PDF pages
+        - 1,795 document chunks
+        - 384-dimensional embeddings
+        """)
+
+        st.divider()
+
+        st.caption(
+            "Independent AI engineering portfolio project. "
+            "Not affiliated with Royal Bank of Canada."
+        )
 
 
-# ------------------------------------------------
-# Financial Q&A
-# ------------------------------------------------
-
-with qa_tab:
+def render_qa():
     st.subheader("Financial Analysis")
 
     question = st.text_area(
@@ -114,9 +110,9 @@ with qa_tab:
                         ]},
                         config={"recursion_limit": 15}
                     )
-            except Exception:
+            except Exception as error:
                 st.session_state.pop("qa_result", None)
-                st.error("Analysis failed. Check the local terminal.")
+                show_error(error, "Analysis failed. Check the local terminal.")
 
     if "qa_result" in st.session_state:
         messages = st.session_state["qa_result"]["messages"]
@@ -184,11 +180,7 @@ with qa_tab:
                     st.json(call["args"])
 
 
-# ------------------------------------------------
-# Structured Financial Report
-# ------------------------------------------------
-
-with report_tab:
+def render_report():
     st.subheader("Annual Financial Performance")
     st.caption("Consolidated financial results · Fiscal year 2025")
 
@@ -203,18 +195,8 @@ with report_tab:
                 )
 
         except Exception as error:
-            traceback.print_exc()
             st.session_state.pop("financial_report", None)
-
-            if "429" in str(error):
-                st.warning(
-                    "The LLM provider's API rate limit has been reached. "
-                    "Please try again after the quota resets."
-                )
-            else:
-                st.error(
-                    "Report generation failed. Check the local terminal."
-                )
+            show_error(error, "Report generation failed. Check the local terminal.")
 
     if "financial_report" in st.session_state:
         report = st.session_state["financial_report"]
@@ -285,11 +267,7 @@ with report_tab:
         )
 
 
-# ------------------------------------------------
-# Testing & Evaluation
-# ------------------------------------------------
-
-with test_tab:
+def render_evaluation():
     st.subheader("System Reliability & Evaluation")
 
     st.caption(
@@ -394,10 +372,32 @@ with test_tab:
         """)
 
 
+st.title("Financial Intelligence Agent")
+st.caption(
+    "Autonomous Financial Analysis | Hybrid Retrieval | LangGraph"
+)
+
+render_sidebar()
+
+qa_tab, report_tab, test_tab = st.tabs([
+    "Financial Q&A",
+    "Structured Financial Report",
+    "Testing & Evaluation"
+])
+
+with qa_tab:
+    render_qa()
+
+with report_tab:
+    render_report()
+
+with test_tab:
+    render_evaluation()
+
 st.divider()
 
 st.caption(
-    "Designed and developed by Pegah [Last Name] · 2026"
+    "Designed and developed by Pegah Vaheb · 2026"
 )
 
 st.caption(
