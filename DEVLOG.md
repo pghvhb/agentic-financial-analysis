@@ -236,3 +236,90 @@ Next phase: autonomous AI agent development using LangGraph.
 Completed a functional autonomous financial analysis agent using LangGraph, hybrid document retrieval, iterative tool execution, deterministic calculations, and structured financial report generation.
 
 Next phase: final evaluation, automated testing, documentation, and portfolio preparation.
+
+## December 15, 2026 — Evaluation and Portfolio Preparation
+
+### Automated Testing
+
+- Installed pytest and implemented six deterministic unit tests.
+- Validated normal and negative profit margin calculations.
+- Verified division-by-zero exception handling.
+- Tested missing, invalid, and unexpected tool arguments.
+- Successfully passed all six unit tests.
+
+### End-to-End Agent Evaluation
+
+Evaluated the autonomous financial agent using six new questions covering historical financial retrieval, segment-level retrieval, multi-tool calculations, negative profit margins, missing calculation inputs, and general financial knowledge.
+
+**Results**
+
+- Fully passed: 3/6.
+- Partially passed: 2/6.
+- Failed: 1/6.
+- Correct or broadly correct responses: 83.3%.
+- Full behavioural success: 50%.
+
+**Observed failure scenarios**
+
+- Loss of original PDF citations during final answer generation.
+- Incorrect historical financial figure extraction.
+- Failure to retry retrieval for missing calculation inputs.
+- Redundant document retrieval for general financial questions.
+- Unsupported conclusions about document content following unsuccessful retrieval.
+
+These results highlighted the distinction between component-level correctness and overall system reliability.
+
+### Architecture Documentation
+
+- Created a Mermaid system architecture diagram.
+- Documented offline document processing and online retrieval.
+- Illustrated LangGraph orchestration, iterative tool execution, message state, and structured output generation.
+- Documented the separation of deterministic and probabilistic components.
+
+### Streamlit Application
+
+Developed an interactive presentation layer without redesigning the underlying agent.
+
+Implemented three application modules:
+
+- Financial Q&A with rendered Markdown, mathematical notation, and agent execution history.
+- Structured financial reports with metric cards, source references, and downloadable JSON.
+- Testing and evaluation with live pytest execution and historical evaluation results.
+
+Configured a consistent visual theme and improved financial information presentation.
+
+### Dependency Management
+
+Streamlit installation upgraded NumPy from version 1.26.4 to version 2.4.6, introducing a potential binary compatibility issue with the existing PyTorch environment.
+
+Restored NumPy 1.26.4 and installed Pandas 2.2.3.
+
+Successfully verified runtime imports and PyTorch–NumPy interoperability.
+
+### Structured Output Reliability
+
+Observed an execution in which structured report generation returned a null currency value despite producing correct numerical financial figures.
+
+Refined the report-generation request to explicitly request currency and financial units.
+
+This prompt adjustment requires further evaluation and does not guarantee consistent metadata extraction.
+
+### External API Reliability
+
+Encountered an HTTP 429 rate-limit error after exhausting the Groq model's daily request allowance.
+
+Implemented user-facing rate-limit feedback in the report interface and local exception logging.
+
+Identified caching, quota monitoring, retry policies, and fallback models as potential future reliability improvements.
+
+### Portfolio Preparation
+
+- Prepared application demonstration screenshots.
+- Reorganized the README into a recruiter-facing technical overview.
+- Documented installation, usage, architecture, evaluation results, and known limitations.
+
+### Project Outcome
+
+Developed a functional autonomous financial analysis prototype integrating hybrid RAG, LLM-based decision-making, LangGraph orchestration, deterministic calculation tools, structured financial reporting, automated testing, and an interactive user interface.
+
+The project demonstrates practical AI engineering capabilities while explicitly acknowledging limitations in retrieval accuracy, citation reliability, model consistency, and evaluation coverage.
