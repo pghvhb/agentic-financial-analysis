@@ -56,14 +56,6 @@ def execute_tool_call(tool_call):
         }
 
 
-# result = calculate_net_profit_margin(
-#     revenue=2500000,
-#     net_income=420000
-# )
-
-# print(f"Net profit margin: {result:.2f}%")
-
-
 tools = [
     {
         "type": "function",
@@ -110,9 +102,6 @@ if __name__ == "__main__":
         {
             "role": "system",
             "content": (
-                # "You are a financial analyst. "
-                # "Use the available tools for financial calculations. "
-                # "Do not invent missing financial figures."
                 "You are a financial analyst. "
                 "Use the available tools for financial calculations. "
                 "Do not invent missing financial figures. "
@@ -129,15 +118,6 @@ if __name__ == "__main__":
         {
             "role": "user",
             "content": (
-                # # # # "A company reported revenue of 2500000 "
-                # # # # "and net income of 420000. "
-                # # # # "What is its net profit margin?"
-                # # # "What is net profit margin?"
-                # # "A company reported revenue of 2500000. "
-                # # "What is its net profit margin?"
-                # "A company reported zero revenue "
-                # "and a net loss of 50000. "
-                # "Calculate its net profit margin."
                 "A company reported revenue of 2500000 "
                 "and a net loss of 420000. "
                 "What is its net profit margin?"
