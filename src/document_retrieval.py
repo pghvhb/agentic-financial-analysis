@@ -22,6 +22,9 @@ embeddings = np.load(
     DATA_DIR / "rbc_2025_embeddings.npy"
 )
 
+if embeddings.ndim != 2 or embeddings.shape[0] != len(chunks) or embeddings.shape[1] != 384:
+    raise ValueError("Retrieval index is inconsistent. Regenerate chunks and embeddings.")
+
 model = SentenceTransformer(
     MODEL_NAME,
     device="cpu",
@@ -36,24 +39,6 @@ bm25 = BM25Okapi([
     for chunk in chunks
 ])
 
-# def retrieve(query: str, top_k: int = 5):
-
-#     query_embedding = model.encode(
-#         query,
-#         normalize_embeddings=True
-#     )
-
-#     scores = embeddings @ query_embedding
-
-#     indices = np.argsort(scores)[::-1][:top_k]
-
-#     return [
-#         {
-#             **chunks[index],
-#             "score": float(scores[index])
-#         }
-#         for index in indices
-#     ]
 
 def retrieve(query: str, top_k: int = 5):
 
@@ -102,5 +87,5 @@ if __name__ == "__main__":
 
         print(f"\n--- Result {rank} ---")
         print(f"Page: {result['page_number']}")
-        print(f"Similarity: {result['score']:.4f}")
+        print(f"RRF score: {result['score']:.4f}")
         print(result["text"])
