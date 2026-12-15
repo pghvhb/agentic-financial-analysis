@@ -1,9 +1,8 @@
-import sys
 import re
 import subprocess
-from pathlib import Path
-
+import sys
 import traceback
+from pathlib import Path
 
 import streamlit as st
 from langchain_core.messages import HumanMessage, ToolMessage
@@ -39,6 +38,18 @@ def render_answer(text):
     )
 
     st.markdown(text)
+
+
+def show_error(error, message):
+    """Log failures locally and show a concise message in the dashboard."""
+    traceback.print_exc()
+    cause = error
+    while cause is not None:
+        if getattr(cause, "status_code", None) == 429:
+            st.warning("The LLM provider's API rate limit has been reached. Please try again after the quota resets.")
+            return
+        cause = cause.__cause__
+    st.error(message)
 
 
 st.title("Financial Intelligence Agent")
@@ -114,9 +125,9 @@ with qa_tab:
                         ]},
                         config={"recursion_limit": 15}
                     )
-            except Exception:
+            except Exception as error:
                 st.session_state.pop("qa_result", None)
-                st.error("Analysis failed. Check the local terminal.")
+                show_error(error, "Analysis failed. Check the local terminal.")
 
     if "qa_result" in st.session_state:
         messages = st.session_state["qa_result"]["messages"]
@@ -203,18 +214,8 @@ with report_tab:
                 )
 
         except Exception as error:
-            traceback.print_exc()
             st.session_state.pop("financial_report", None)
-
-            if "429" in str(error):
-                st.warning(
-                    "The LLM provider's API rate limit has been reached. "
-                    "Please try again after the quota resets."
-                )
-            else:
-                st.error(
-                    "Report generation failed. Check the local terminal."
-                )
+            show_error(error, "Report generation failed. Check the local terminal.")
 
     if "financial_report" in st.session_state:
         report = st.session_state["financial_report"]
@@ -397,7 +398,7 @@ with test_tab:
 st.divider()
 
 st.caption(
-    "Designed and developed by Pegah [Last Name] · 2026"
+    "Designed and developed by Pegah Vaheb · 2026"
 )
 
 st.caption(
