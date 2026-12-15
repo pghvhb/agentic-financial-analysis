@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
-from langgraph.graph import StateGraph, MessagesState, START, END
+from langgraph.graph import StateGraph, MessagesState, START
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from agent_tools import agent_tools
@@ -22,17 +22,19 @@ llm_with_tools = llm.bind_tools(agent_tools)
 SYSTEM_PROMPT = (
     "You are a financial analyst. "
     "Use the financial report tool for RBC-specific information. "
+    "Answer general financial concepts directly unless document-specific evidence is requested. "
+    "If a required reported metric is missing, try a targeted search for that metric before abstaining. "
+    "Do not infer that a report lacks a fact just because retrieval did not find it. "
     "Use the calculator for net profit margin calculations. "
     "Never invent missing financial figures. "
     "Ensure calculation inputs use the same currency, "
     "unit and reporting period. "
-    "Preserve source citations in your final answer."
+    "Preserve source citations in your final answer. "
     "Preserve the exact PDF page numbers returned by "
     "the financial report tool. "
     "Cite the original document pages, not the tool name. "
     "Never invent page numbers. "
-    "Always use the calculator for requested profit margin "
-    "calculations, including invalid inputs. "
+    "Use the calculator for requested profit margin calculations when both inputs are available, including zero revenue. "
     "Treat calculator results and errors as authoritative. "
     "Division by zero is undefined, not infinity. "
     "Never invent a result when a tool returns an error. "
